@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run Backend Tests on Save",
+      "trigger": "PostFileSave",
+      "description": "Runs the pytest suite (fail-fast, quiet) whenever a backend Python source file is saved. Surfaces the last 20 lines of output so failures are visible immediately.",
+      "matcher": "backend/app/.*\\\\.py$",
+      "action": {
+        "type": "command",
+        "command": "cd backend && python -m pytest tests/ -x -q --tb=short 2>&1 | tail -20",
+        "timeout": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint and Format Frontend on Save",
+      "trigger": "PostFileSave",
+      "description": "Runs ESLint with auto-fix on the saved frontend TypeScript/TSX file. Fails loudly if there are lint warnings so code quality is enforced continuously.",
+      "matcher": "frontend/src/.*\\\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "cd frontend && npx eslint --fix --max-warnings 0 \"src/**/*.{ts,tsx}\" 2>&1 | tail -20",
+        "timeout": 30
+      }
+    }
+  ]
+}
