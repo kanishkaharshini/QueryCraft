@@ -4,6 +4,7 @@
 
 QueryCraft converts natural-language English questions into validated, executable SQLite SELECT queries. It uses Google Gemini AI for query generation and falls back to a rule-based engine when no API key is configured.
 **Live Demo:** https://query-craft-brown.vercel.app
+
 ---
 
 ## Screenshots
@@ -371,7 +372,9 @@ Output is in `frontend/dist/`.
 3. Add a **Config** (non-secret) environment variable in Vercel:
    - `VITE_API_BASE_URL=https://querycraft-v05z.onrender.com/api`
 4. Deploy (or **Redeploy** after adding `VITE_API_BASE_URL` so Vite bundles it).
-5. `frontend/vercel.json` configures SPA rewrites so refreshing `/schema`, `/history`, or `/about` routes cleanly to `index.html`.---
+5. `frontend/vercel.json` configures SPA rewrites so refreshing `/schema`, `/history`, or `/about` routes cleanly to `index.html`.
+
+   ---
 
 ## Future Improvements
 
