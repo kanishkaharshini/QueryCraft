@@ -18,7 +18,7 @@ class Settings(BaseSettings):
 
     # Gemini AI
     gemini_api_key: Optional[str] = None
-    gemini_model: str = "gemini-2.0-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     # Application
     app_env: str = "development"
