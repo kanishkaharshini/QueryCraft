@@ -3,7 +3,7 @@
 > **Speak to your database. Get the query.**
 
 QueryCraft converts natural-language English questions into validated, executable SQLite SELECT queries. It uses Google Gemini AI for query generation and falls back to a rule-based engine when no API key is configured.
-
+**Live Demo:** https://query-craft-brown.vercel.app
 ---
 
 ## Screenshots
@@ -183,8 +183,8 @@ This project was built using the Kiro IDE spec-driven workflow:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/querycraft.git
-cd querycraft
+git clone https://github.com/kanishkaharshini/QueryCraft.git
+cd QueryCraft
 ```
 
 ### 2. Backend setup
