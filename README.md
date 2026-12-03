@@ -227,7 +227,7 @@ cp .env.example .env
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `GEMINI_API_KEY` | No | — | Google Gemini API key. Leave empty for Demo Mode. |
-| `GEMINI_MODEL` | No | `gemini-2.0-flash` | Gemini model identifier. |
+| `GEMINI_MODEL` | No | `gemini-3.5-flash-lite` | Gemini model identifier. |
 | `APP_ENV` | No | `development` | `development` or `production` |
 | `DEBUG` | No | `true` | Enable debug logging |
 | `BACKEND_HOST` | No | `127.0.0.1` | Server bind host |
