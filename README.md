@@ -343,23 +343,35 @@ Output is in `frontend/dist/`.
 
 ## Deployment
 
-### Frontend (Vercel)
-
-1. Set `VITE_API_BASE_URL` to your backend URL in the Vercel project environment variables.
-2. Connect the `frontend/` directory to a Vercel project.
-3. Vercel will run `npm run build` automatically.
-4. Framework preset: Vite.
+**Live App:** https://query-craft-brown.vercel.app  
+**Live API:** https://querycraft-v05z.onrender.com/api/health
 
 ### Backend (Render)
 
-1. Create a new Render **Web Service**.
-2. Build command: `pip install -r requirements.txt`
-3. Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-4. Set environment variables: `GEMINI_API_KEY`, `FRONTEND_ORIGIN`, `APP_ENV=production`, `DEBUG=false`.
-5. **Important**: SQLite databases are stored on the local filesystem. On Render, attach a **Persistent Disk** mounted at `/data` and set `UNIVERSITY_DB_PATH=/data/university.db` and `COMPANY_DB_PATH=/data/company.db`. Without a persistent disk, the databases will be re-created on every deploy.
-6. Never commit real `.env` files. Use Render's environment variable configuration.
+1. Create a new Render **Web Service** connected to this repository.
+2. Set **Root Directory** to `backend`.
+3. **Build Command:** `pip install -r requirements.txt`
+4. **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+5. Set the following **Environment Variables** in Render:
+   - `PYTHON_VERSION=3.11.11`
+   - `APP_ENV=production`
+   - `DEBUG=false`
+   - `GEMINI_API_KEY=<your-gemini-api-key>` *(optional — omit for Demo Mode)*
+   - `GEMINI_MODEL=gemini-3.5-flash-lite`
+   - `FRONTEND_ORIGIN=https://query-craft-brown.vercel.app` *(exact Vercel URL, no trailing `/`)*
+   - `MAX_QUERY_ROWS=100`
+   - `QUERY_TIMEOUT_SECONDS=5`
+6. **Database note:** A Render Persistent Disk is **optional** because `ensure_databases` automatically creates and seeds the read-only SQLite databases (`data/university.db` and `data/company.db`) on startup. If you want to persist files across restarts, attach a disk at `/data` and set `UNIVERSITY_DB_PATH=/data/university.db` and `COMPANY_DB_PATH=/data/company.db`.
+7. Never commit real `.env` files or API keys to GitHub. Always configure secrets in Render's Environment Variables.
 
----
+### Frontend (Vercel)
+
+1. Import this repository into Vercel and set **Root Directory** to `frontend`.
+2. **Framework Preset:** `Vite` (Build Command: `npm run build`, Output Directory: `dist`).
+3. Add a **Config** (non-secret) environment variable in Vercel:
+   - `VITE_API_BASE_URL=https://querycraft-v05z.onrender.com/api`
+4. Deploy (or **Redeploy** after adding `VITE_API_BASE_URL` so Vite bundles it).
+5. `frontend/vercel.json` configures SPA rewrites so refreshing `/schema`, `/history`, or `/about` routes cleanly to `index.html`.---
 
 ## Future Improvements
 
