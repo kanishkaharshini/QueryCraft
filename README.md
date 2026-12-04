@@ -7,16 +7,6 @@ QueryCraft converts natural-language English questions into validated, executabl
 
 ---
 
-## Screenshots
-
-> _Screenshots will be added after the application is running. Place PNG files in the `screenshots/` directory._
-
-| Dashboard | Schema Explorer | Query History |
-|-----------|-----------------|---------------|
-| _(screenshot)_ | _(screenshot)_ | _(screenshot)_ |
-
----
-
 ## Problem Statement
 
 Relational databases hold enormous amounts of valuable information, but accessing that data requires knowing SQL. Most people who would benefit from querying a database do not know SQL. QueryCraft removes that barrier.
